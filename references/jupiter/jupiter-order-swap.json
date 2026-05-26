@@ -1,0 +1,56 @@
+{
+  "mode": "<string>",
+  "inputMint": "<string>",
+  "outputMint": "<string>",
+  "inAmount": "<string>",
+  "outAmount": "<string>",
+  "inUsdValue": 123,
+  "outUsdValue": 123,
+  "priceImpact": 123,
+  "swapUsdValue": 123,
+  "otherAmountThreshold": "<string>",
+  "swapMode": "<string>",
+  "slippageBps": 123,
+  "priceImpactPct": "<string>",
+  "routePlan": [
+    {
+      "swapInfo": {
+        "ammKey": "<string>",
+        "label": "<string>",
+        "inputMint": "<string>",
+        "outputMint": "<string>",
+        "inAmount": "<string>",
+        "outAmount": "<string>"
+      },
+      "percent": 123,
+      "bps": 123,
+      "usdValue": 123
+    }
+  ],
+  "referralAccount": "<string>",
+  "feeMint": "<string>",
+  "feeBps": 123,
+  "platformFee": {
+    "amount": "<string>",
+    "feeBps": 123,
+    "feeMint": "<string>"
+  },
+  "signatureFeeLamports": 123,
+  "signatureFeePayer": "<string>",
+  "prioritizationFeeLamports": 123,
+  "prioritizationFeePayer": "<string>",
+  "rentFeeLamports": 123,
+  "rentFeePayer": "<string>",
+  "transaction": "<string>",
+  "lastValidBlockHeight": "<string>",
+  "gasless": true,
+  "requestId": "<string>",
+  "totalTime": 123,
+  "taker": "<string>",
+  "quoteId": "<string>",
+  "maker": "<string>",
+  "expireAt": "<string>",
+  "errorCode": 123,
+  "errorMessage": "<string>",
+  "error": "<string>"
+}

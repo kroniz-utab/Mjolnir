@@ -1,0 +1,125 @@
+# =============================================================================
+# MJOLNIR Configuration Example
+# =============================================================================
+# Copy this file to config.yaml and fill in your actual values.
+# config.yaml is gitignored and will NOT be committed to the repository.
+# =============================================================================
+
+mode: paper  # 'paper' or 'live'
+
+# -----------------------------------------------------------------------------
+# LLM Configuration
+# -----------------------------------------------------------------------------
+llm:
+  provider: openai  # 'openai', 'anthropic', or 'custom'
+  baseUrl: https://api.openai.com/v1
+  apiKey: ${OPENAI_API_KEY}  # Loaded from .env
+  model: gpt-4o-mini
+  maxTokens: 2048
+  temperature: 0.3
+
+# -----------------------------------------------------------------------------
+# Embedding Configuration (for similarity search)
+# -----------------------------------------------------------------------------
+embedding:
+  baseUrl: https://api.openai.com/v1
+  apiKey: ${EMBEDDING_API_KEY}  # Loaded from .env
+  model: text-embedding-3-small
+  dimensions: 1536
+
+# -----------------------------------------------------------------------------
+# Agent Configuration
+# -----------------------------------------------------------------------------
+agents:
+  scouter:
+    discovery_source: trenches  # 'trending' or 'trenches'
+    interval_minutes: 5
+    top_n: 10
+    enrich_traders: false
+    enrich_holders: false
+  oracle:
+    max_analysis_per_run: 10
+    min_confidence: 60
+  executioner:
+    helius_wss: wss://mainnet.helius-rpc.com/?api-key=${HELIUS_API_KEY}
+    check_interval_ms: 1000
+    price_poll_interval_ms: 5000
+    reconnect_delay_ms: 5000
+
+# -----------------------------------------------------------------------------
+# Risk Management
+# -----------------------------------------------------------------------------
+risk:
+  position_size_sol: 0.1
+  stop_loss_percent: 20
+  take_profit_percent: 100
+  trailing_stop_percent: 10
+  take_profit_close_pct: 40
+  max_concurrent_positions: 3
+  max_daily_trades: 10
+  slippage_bps: 300
+  priority_fee_lamports: auto  # number or 'auto'
+
+# -----------------------------------------------------------------------------
+# Key Metrics (whitelist of metrics to extract and pass to Oracle)
+# -----------------------------------------------------------------------------
+key_metrics:
+  - trenches.address
+  - trenches.name
+  - trenches.symbol
+  - trenches.market_cap
+  - trenches.liquidity
+  - trenches.holder_count
+  - trenches.volume_24h
+  - trenches.is_wash_trading
+  - trenches.creator_token_status
+  - trenches.smart_degen_count
+  - trenches.top_10_holder_rate
+  - security.renounced_mint
+  - security.honeypot
+  - jupiter.decimals
+  - jupiter.liquidity
+  - jupiter.organicScore
+
+# -----------------------------------------------------------------------------
+# Hard Filter (conditions that must pass for token to proceed)
+# -----------------------------------------------------------------------------
+hard_filter:
+  trenches.market_cap:
+    min: 8000
+    max: 500000
+  trenches.liquidity:
+    min: 10000
+  trenches.holder_count:
+    min: 100
+  trenches.is_wash_trading: false
+  security.honeypot: false
+  security.renounced_mint: true
+
+# -----------------------------------------------------------------------------
+# Ranking (weighted composite score for token ordering)
+# -----------------------------------------------------------------------------
+ranking:
+  - metric: trenches.market_cap
+    order: desc
+    weight: 3
+  - metric: trenches.smart_degen_count
+    order: desc
+    weight: 2
+  - metric: trenches.liquidity
+    order: desc
+    weight: 1
+
+# -----------------------------------------------------------------------------
+# Telegram Notifications
+# -----------------------------------------------------------------------------
+telegram:
+  enabled: true
+  bot_token: ${TELEGRAM_BOT_TOKEN}  # Loaded from .env
+  chat_id: ${TELEGRAM_CHAT_ID}  # Loaded from .env
+  recent_trades_limit: 10
+  notify_on:
+    - trade_executed
+    - trade_closed
+    - error
+    - daily_summary
